@@ -11,7 +11,12 @@ function showArtwork(index) {
     image.alt = source.alt;
     artworkDialog.querySelector('h2').textContent = artwork.querySelector('h2').textContent;
     artworkDialog.querySelector('.art-dialog-medium').textContent = artwork.querySelector('.artwork-caption p').innerText.replace(/\n/g, ' · ');
-    artworkDialog.querySelector('.art-dialog-credit').textContent = artwork.querySelector('.artwork-credit')?.textContent || '';
+    const credit = artwork.querySelector('.artwork-credit')?.textContent.trim() || '';
+    const collaborator = credit.replace(/^Painted with\s+/i, '').replace(/\.$/, '');
+    artworkDialog.querySelector('.art-dialog-artists').textContent = collaborator
+        ? `Andrés Aradillas Fernández & ${collaborator}`
+        : 'Andrés Aradillas Fernández';
+    artworkDialog.querySelector('.art-dialog-credit').textContent = credit;
     artworkDialog.querySelector('.art-original').href = source.src;
     [...thumbnails.children].forEach((button, i) => button.setAttribute('aria-current', String(i === activeArtwork)));
 }

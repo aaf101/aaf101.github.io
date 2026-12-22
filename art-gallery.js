@@ -2,6 +2,7 @@ const artworkDialog = document.querySelector('.art-dialog');
 const artworks = [...document.querySelectorAll('.artwork')];
 const thumbnails = artworkDialog.querySelector('.art-thumbnails');
 let activeArtwork = 0;
+let closedWithEscape = false;
 function showArtwork(index) {
     activeArtwork = (index + artworks.length) % artworks.length;
     const artwork = artworks[activeArtwork];
@@ -34,6 +35,7 @@ artworks.forEach((artwork, index) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         showArtwork(index);
+        closedWithEscape = false;
         artworkDialog.showModal();
         document.body.classList.add('art-dialog-open');
     }));
@@ -44,6 +46,7 @@ artworkDialog.querySelector('.art-next').addEventListener('click', () => showArt
 artworkDialog.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
         event.preventDefault();
+        closedWithEscape = true;
         artworkDialog.close();
         return;
     }
@@ -53,4 +56,11 @@ artworkDialog.addEventListener('keydown', event => {
     }
 });
 artworkDialog.addEventListener('click', event => { if (event.target === artworkDialog) artworkDialog.close(); });
-artworkDialog.addEventListener('close', () => document.body.classList.remove('art-dialog-open'));
+artworkDialog.addEventListener('cancel', () => { closedWithEscape = true; });
+artworkDialog.addEventListener('close', () => {
+    document.body.classList.remove('art-dialog-open');
+    if (closedWithEscape && document.activeElement?.matches('.artwork-entry')) {
+        document.activeElement.blur();
+    }
+    closedWithEscape = false;
+});

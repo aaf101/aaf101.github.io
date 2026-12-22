@@ -29,6 +29,7 @@ a:active { text-decoration: none; }
 
 /* navbar */
 .navbar {
+    padding-top: 8px;
     text-align: center;
 }
 .menu {
@@ -1315,7 +1316,6 @@ from, to { border-color: transparent }
 /* Homepage: name-led introduction and quiet personal sections. */
 .homepage { max-width: 1120px; }
 .homepage ::selection { background: orange; color: #0e0e0e; }
-.homepage .navbar { padding-top: 8px; }
 .home-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
@@ -1403,7 +1403,6 @@ from, to { border-color: transparent }
 
 /* CV document page */
 .cv-page { max-width: 1120px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-.cv-page .navbar { padding-top: 8px; }
 .cv-main { flex: 1; padding: 64px 0; }
 .cv-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; margin-bottom: 40px; }
 .cv-header h1 { margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.12; font-weight: 600; letter-spacing: -.025em; }
@@ -1481,3 +1480,74 @@ from, to { border-color: transparent }
     animation-duration: 1s, .6s;
     animation-delay: .2s, 1.2s;
 }
+
+/* Collection-style artwork grid with consistent image stages. */
+.art-page { max-width: 1280px; }
+.art-intro { margin: 20px 0 0; color: #bdbdbd; line-height: 1.7; }
+.art-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; padding: 16px 0 80px; align-items: start; }
+.artwork { min-width: 0; margin: 0; }
+.artwork-image { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; background: transparent; padding: 20px; box-sizing: border-box; }
+.artwork-image img { display: block; width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+.artwork-image:focus-visible { outline-offset: 6px; }
+.artwork figcaption { padding-top: 20px; }
+.artwork-caption h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.4; text-align: left; }
+.artwork-caption h2 a { color: #f3f3f3; text-decoration: none; text-underline-offset: 4px; }
+.artwork-caption h2 a:hover { color: orange; text-decoration: underline; }
+.artwork-caption p, .artwork-credit { margin: 0; color: #bdbdbd; font-size: 15px; line-height: 1.65; }
+.artwork-credit { margin-top: 8px; }
+@media (max-width: 1000px) {
+    .art-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .art-gallery { grid-template-columns: 1fr; gap: 40px; padding: 8px 0 48px; }
+    .artwork figcaption { padding-top: 16px; }
+}
+
+/* Museum-style artwork viewer. */
+.art-dialog-open { overflow: hidden; }
+.art-dialog { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 56px 5vw 20px; box-sizing: border-box; border: 0; background: transparent; color: #f3f3f3; font-family: inherit; overflow: auto; }
+.art-dialog::backdrop { background: rgb(0 0 0 / 78%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.art-dialog-panel { display: grid; grid-template-columns: 40% 60%; min-height: 65vh; background: #141414; border: 1px solid #343434; border-radius: 4px; overflow: hidden; }
+.art-dialog-details { padding: clamp(24px, 3vw, 56px); align-self: center; }
+.art-dialog-details h2 { margin: 0 0 24px; text-align: left; font-family: inherit; font-size: clamp(30px, 3.5vw, 52px); font-weight: 600; letter-spacing: -.025em; line-height: 1.12; }
+.art-dialog-details p { margin: 12px 0; color: #bdbdbd; line-height: 1.6; }
+.art-dialog-credit { padding-top: 24px; }
+.art-dialog-details p:empty { display: none; }
+.art-original { display: inline-block; margin-top: 32px; padding: 12px 0; color: orange; font-weight: 500; text-underline-offset: 5px; }
+.art-original:hover { text-decoration: underline; }
+.art-dialog-stage { display: flex; align-items: center; justify-content: center; padding: clamp(20px, 4vw, 72px); background: #0e0e0e; }
+.art-dialog .art-dialog-image { display: block; width: 100%; height: auto; max-height: 66vh; object-fit: contain; }
+.art-dialog-close, .art-prev, .art-next { position: fixed; border: 0; background: transparent; color: white; cursor: pointer; width: 44px; height: 44px; padding: 0; line-height: 1; }
+.art-dialog-close { top: 6px; right: 12px; font-size: 44px; }
+.art-prev, .art-next { top: 45%; font-size: 48px; }
+.art-prev { left: 0; } .art-next { right: 0; }
+.art-thumbnails { display: flex; justify-content: center; gap: 12px; overflow-x: auto; padding: 20px 4px 4px; }
+.art-thumbnails button { flex: 0 0 96px; height: 84px; border: 3px solid transparent; padding: 0; background: #444; opacity: .55; cursor: pointer; }
+.art-thumbnails button[aria-current="true"], .art-thumbnails button:hover { opacity: 1; border-color: orange; }
+.art-thumbnails img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 700px) {
+    .art-dialog { padding: 56px 36px 16px; }
+    .art-dialog-panel { grid-template-columns: 1fr; min-height: 0; }
+    .art-dialog-stage { grid-row: 1; padding: 20px; }
+    .art-dialog .art-dialog-image { max-height: 42vh; }
+    .art-dialog-details { padding: 24px; }
+    .art-dialog-details h2 { font-size: 30px; margin-bottom: 16px; }
+    .art-original { margin-top: 12px; }
+    .art-prev, .art-next { width: 32px; }
+    .art-thumbnails { justify-content: flex-start; }
+    .art-thumbnails button { flex-basis: 72px; height: 64px; }
+}
+
+/* The full artwork entry is a single hover and keyboard target. */
+.artwork-entry { display: block; color: inherit; border-radius: 3px; transition: box-shadow 180ms ease; }
+.artwork-entry .artwork-image img { transition: filter 180ms ease; }
+.artwork-entry:hover, .artwork-entry:focus-visible { box-shadow: 0 0 0 2px orange; }
+.artwork-entry:hover h2, .artwork-entry:focus-visible h2 { color: orange; }
+.artwork-entry:hover .artwork-image img { filter: brightness(1.08); }
+.artwork-entry figcaption { padding: 20px 12px 12px; }
+@media (prefers-reduced-motion: reduce) {
+    .artwork-entry, .artwork-entry .artwork-image img { transition: none; }
+}
+
+.art-dialog-close:hover, .art-prev:hover, .art-next:hover { color: orange; }
+.art-dialog ::selection { background: orange; color: #0e0e0e; }

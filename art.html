@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=8d32c37b11f3">
 <title>Artwork</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-</style>
 </head>
+<body class="art-page">
 <nav class="navbar">
     <ul class="menu">
         <li><a href="index.html">Home</a></li>
@@ -20,68 +19,73 @@
     </ul>
 </nav>
 
-<header class="page-heading page-heading-quick"><h1 class="page-title"><span>Artwork</span></h1></header>
-<p>Here are some paintings that I have made.</p>
-
-
-
-<div class="blogpost">
-    <div class="title">
-        <h2>Cathedral Along A River</h2>
-        <p>Acrylic painting. 2024.</p>
-
-    </div>
-    </div>
-<figure>
-    <img style="width: 800px;" src = "images/church_on_a_river_painting.jpg" alt = "Painting of a Cathedral Along a River" >
-    </figure>
-
-<div class="blogpost">
-    <div class="title">
-        <h2>Mount Ararat</h2>
-        <p>Acrylic painting. 2024.</p>
-
-    </div>
-    </div>
-<figure>
-    <img style="width: 800px;" src = "images/mount_ararat_painting.jpg" alt = "Painting of Mount Ararat" >
-    </figure>
-
-
-    <div class="blogpost">
-        <div class="title">
-            <h2>Lipe Slope From Above</h2>
-            <p>Painted with Lili Mkrtchyan. Acrylic painting. 2024.</p>
-    
+<main>
+<header class="page-heading page-heading-quick">
+    <h1 class="page-title"><span>Artwork</span></h1>
+    <p class="art-intro">Here are some paintings that I have made.</p>
+</header>
+<div class="art-gallery">
+    <figure class="artwork"><a class="artwork-entry" href="images/church_on_a_river_painting.jpg">
+        <div class="artwork-image">
+            <img src="images/church_on_a_river_painting.jpg" alt="Painting of a cathedral along a river" fetchpriority="high" decoding="async">
         </div>
+        <figcaption>
+            <div class="artwork-caption"><h2>Cathedral Along A River</h2><p>Acrylic painting<br>2024</p></div>
+        </figcaption>
+    </a></figure>
+    <figure class="artwork"><a class="artwork-entry" href="images/mount_ararat_painting.jpg">
+        <div class="artwork-image">
+            <img src="images/mount_ararat_painting.jpg" alt="Painting of Mount Ararat" loading="lazy" decoding="async">
         </div>
-    <figure>
-        <img style="width: 800px;" src = "images/cornell_bottom_slope_painting.jpg" alt = "Libe slope from above painting" >
-        </figure>
-
-        <div class="blogpost">
-            <div class="title">
-                <h2>Sun Setting Over The Ocean</h2>
-                <p>Acrylic painting. 2024.</p>
-        
-            </div>
-            </div>
-        <figure>
-            <img style="width: 800px;" src = "images/ocean_sunset_painting.jpg" alt = "Painting of the sun setting over the ocean" >
-            </figure>
-
-    <div class="blogpost">
-        <div class="title">
-            <h2>Libe Slope From Below</h2>
-            <p>Painted with Lili Mkrtchyan. Acrylic painting. 2023.</p>
-    
+        <figcaption>
+            <div class="artwork-caption"><h2>Mount Ararat</h2><p>Acrylic painting<br>2024</p></div>
+        </figcaption>
+    </a></figure>
+    <figure class="artwork"><a class="artwork-entry" href="images/cornell_bottom_slope_painting.jpg">
+        <div class="artwork-image">
+            <img src="images/cornell_bottom_slope_painting.jpg" alt="Painting of Libe Slope from above" loading="lazy" decoding="async">
         </div>
+        <figcaption>
+            <div class="artwork-caption"><h2>Lipe Slope From Above</h2><p>Acrylic painting<br>2024</p></div>
+            <p class="artwork-credit">Painted with Lili Mkrtchyan.</p>
+        </figcaption>
+    </a></figure>
+    <figure class="artwork"><a class="artwork-entry" href="images/ocean_sunset_painting.jpg">
+        <div class="artwork-image">
+            <img src="images/ocean_sunset_painting.jpg" alt="Painting of the sun setting over the ocean" loading="lazy" decoding="async">
         </div>
-    <figure>
-        <img style="width: 800px;" src = "images/cornell_painting.jpg" alt = "Painting of Libe Slope at Cornell from below" >
-        </figure>
-
-
+        <figcaption>
+            <div class="artwork-caption"><h2>Sun Setting Over The Ocean</h2><p>Acrylic painting<br>2024</p></div>
+        </figcaption>
+    </a></figure>
+    <figure class="artwork"><a class="artwork-entry" href="images/cornell_painting.jpg">
+        <div class="artwork-image">
+            <img src="images/cornell_painting.jpg" alt="Painting of Libe Slope from below" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+            <div class="artwork-caption"><h2>Libe Slope From Below</h2><p>Acrylic painting<br>2023</p></div>
+            <p class="artwork-credit">Painted with Lili Mkrtchyan.</p>
+        </figcaption>
+    </a></figure>
+</div>
+</main>
+<dialog class="art-dialog" aria-labelledby="art-dialog-title">
+    <button class="art-dialog-close" type="button" aria-label="Close artwork">×</button>
+    <button class="art-prev" type="button" aria-label="Previous artwork"><svg width="28" height="40" viewBox="0 0 28 40" aria-hidden="true"><path d="M22 5 L7 20 L22 35" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+    <div class="art-dialog-panel">
+        <div class="art-dialog-details" aria-live="polite">
+            <h2 id="art-dialog-title"></h2>
+            <p>Andrés Aradillas Fernández</p>
+            <p class="art-dialog-medium"></p>
+            <p class="art-dialog-credit"></p>
+            <a class="art-original" href="#">View full-size image <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true" style="vertical-align: -2px; margin-left: 6px;"><path d="M2 1 L8 7 L2 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        <div class="art-dialog-stage"><img class="art-dialog-image" alt=""></div>
+    </div>
+    <button class="art-next" type="button" aria-label="Next artwork"><svg width="28" height="40" viewBox="0 0 28 40" aria-hidden="true"><path d="M6 5 L21 20 L6 35" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+    <nav class="art-thumbnails" aria-label="Choose artwork"></nav>
+</dialog>
+<script src="art-gallery.js" defer></script>
 
 <footer class="home-footer">
     <div class="home-footer-contact">

@@ -10,9 +10,13 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: rgb(14, 14, 14);
     color: rgb(243, 243, 243);
-    margin-left: 7%;
-    margin-right: 7%;
+    margin: 0;
   }
+
+body {
+    width: min(1180px, calc(100% - 2 * clamp(20px, 6vw, 96px)));
+    margin: 0 auto;
+}
 
 /* get rid of link underlines */
 a:link { text-decoration: none; }
@@ -25,15 +29,24 @@ a:active { text-decoration: none; }
 
 /* navbar */
 .navbar {
-    overflow: hidden;
     text-align: center;
+}
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    margin: 16px 0;
+    list-style: none;
 }
 .navbar a {
     /* font-family: ; */
     color: white;
     position: relative;
     text-decoration: none;
-    padding: 10px 25px;
+    padding: 12px 20px;
+    border-radius: 5px;
 }
 
 /* navbar hover animation */
@@ -43,6 +56,21 @@ a:active { text-decoration: none; }
 }
 .menu a:hover {
     color: #aaa;
+}
+
+.menu a[aria-current="page"] {
+    color: orange;
+    background-color: rgba(255, 165, 0, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 165, 0, 0.35);
+}
+.menu a[aria-current="page"]::before,
+.menu a[aria-current="page"]::after {
+    content: none;
+}
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, .table-scroll:focus-visible {
+    outline: 2px solid orange;
+    outline-offset: 4px;
 }
 
 .menu a::after {
@@ -111,6 +139,28 @@ h2 {
 .home-box {
     display: flex;
     align-items: flex-start;
+    gap: 24px;
+}
+.home-box p {
+    flex: 1;
+    min-width: 0;
+}
+.home-box img {
+    width: 40%;
+    flex-shrink: 0;
+}
+.bio-link {
+    color: orange;
+}
+a.bio-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.language-list li {
+    margin: 1em 0;
+}
+.language-list li::marker {
+    color: orange;
 }
 
 .blogpost {
@@ -174,6 +224,12 @@ from, to { border-color: transparent }
 
 /* button */
 .btn {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    text-align: center;
+    font-family: inherit;
+    line-height: 1.3;
     background-color: transparent;
     border: 1px solid white;
     border-radius: 5px;
@@ -511,7 +567,7 @@ from, to { border-color: transparent }
     transform-style: preserve-3d;
     position: relative;
     height: 60px;
-    cursor: pointer;
+    cursor: default;
     backface-visibility: visible;
     margin-top: 40px;
   }
@@ -668,11 +724,17 @@ from, to { border-color: transparent }
 
 .search-bar {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: space-between;
   margin-bottom: 20px;
   
 }
 .search-bar input, .search-bar select, .search-bar button {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
   padding: 10px;
   font-size: 16px;
   background-color: rgb(14, 14, 14);
@@ -701,6 +763,64 @@ from, to { border-color: transparent }
 }
 .word-title {
   font-weight: bold;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 32px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 5px;
+}
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table-scroll th, .table-scroll td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.table-scroll th {
+  color: orange;
+}
+.language-page .dictionary-container {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.language-page .word-item {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .home-box {
+    flex-direction: column;
+  }
+  .home-box img {
+    width: 100%;
+    align-self: center;
+  }
+  .menu a {
+    padding: 12px;
+  }
+  .language-page .search-bar {
+    flex-direction: column;
+  }
+  .language-page .search-bar > * {
+    width: 100%;
+  }
+  .language-page .dictionary-container {
+    padding: 12px 0;
+  }
+  .language-page .typewriter h1 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    letter-spacing: normal;
+    animation: none;
+  }
+  .language-page .dictionary-container h1 {
+    font-size: clamp(22px, 6vw, 30px);
+    overflow-wrap: anywhere;
+  }
 }
 
 /* ===================== Research Page Layout ===================== */
@@ -1190,4 +1310,174 @@ from, to { border-color: transparent }
   .eos-chart{
     height: 300px;
   }
+}
+
+/* Homepage: name-led introduction and quiet personal sections. */
+.homepage { max-width: 1120px; }
+.homepage ::selection { background: orange; color: #0e0e0e; }
+.homepage .navbar { padding-top: 8px; }
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: clamp(32px, 5vw, 72px);
+    padding: 64px 0 72px;
+}
+.home-greeting { display: grid; color: orange; font-size: 18px; line-height: 28px; margin-bottom: 16px; }
+.home-greeting span { grid-area: 1 / 1; opacity: 0; animation: home-hello 1.25s both; }
+.home-greeting span:nth-child(2) { animation-delay: 1.25s; }
+.home-greeting span:nth-child(3) { animation-delay: 2.5s; }
+.home-greeting span:nth-child(4) { animation-delay: 3.75s; }
+.home-greeting span:nth-child(5) { animation-delay: 5s; }
+.home-greeting span:nth-child(6) { animation-delay: 6.25s; }
+.home-greeting span:last-child { animation: home-hello-final .4s 7.5s both; }
+@keyframes home-hello { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
+@keyframes home-hello-final { from { opacity: 0; } to { opacity: 1; } }
+.homepage #home-name {
+    margin: 0;
+    font-size: clamp(36px, 4.4vw, 56px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.025em;
+}
+.home-role { margin: 20px 0 28px; font-size: 18px; line-height: 1.6; }
+.home-bio { max-width: 65ch; }
+.home-bio p, .home-interest-grid p { color: #c7c7c7; line-height: 1.75; margin: 0 0 16px; }
+.homepage .home-portrait { width: 100%; max-width: 300px; height: auto; margin-top: 44px; border-radius: 4px; }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
+.home-actions a, .home-social a, .home-footer a, .home-text-link { color: #f3f3f3; text-decoration: underline; text-underline-offset: 5px; }
+.home-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.home-actions .home-primary-link { padding: 0 20px; border: 1px solid orange; border-radius: 4px; color: orange; text-decoration: none; }
+.home-social { display: flex; gap: 24px; margin-top: 12px; font-size: 14px; }
+.home-social a { display: inline-flex; align-items: center; min-height: 44px; color: #bdbdbd; }
+.homepage main a:hover, .home-footer a:hover { color: orange; }
+.pointer-fill {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: color 220ms ease;
+}
+.pointer-fill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: orange;
+    clip-path: circle(0 at var(--fill-x, 50%) var(--fill-y, 50%));
+    transition: clip-path 450ms cubic-bezier(.16, 1, .3, 1);
+}
+.home-actions .home-primary-link:is(:hover, :focus-visible) { color: #0e0e0e; }
+.pointer-fill:is(:hover, :focus-visible)::before {
+    clip-path: circle(var(--fill-radius, 180px) at var(--fill-x, 50%) var(--fill-y, 50%));
+}
+@media (prefers-reduced-motion: reduce) {
+    .pointer-fill, .pointer-fill::before { transition: none; }
+}
+.home-interests { border-top: 1px solid #343434; padding: 48px 0 64px; }
+.homepage .home-interests h2 { text-align: left; font-size: 28px; font-weight: 600; margin: 0 0 32px; }
+.home-interest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.home-interest-grid h3 { font-size: 20px; font-weight: 600; margin: 0 0 16px; }
+.homepage .language-list { padding-left: 20px; margin: 20px 0 0; color: #c7c7c7; line-height: 1.6; }
+.homepage .language-list li { margin: 8px 0; }
+.home-text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.home-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; border-top: 1px solid #343434; padding: 24px 0 32px; font-size: 14px; color: #bdbdbd; }
+.home-footer-contact { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.home-footer a { display: inline-flex; align-items: center; min-height: 44px; color: #bdbdbd; }
+.home-footer p { margin: 0; line-height: 44px; }
+@media (max-width: 900px) {
+    .home-hero { grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; }
+    .homepage #home-name { font-size: 40px; }
+    .home-interest-grid { gap: 32px; }
+}
+@media (max-width: 700px) {
+    .homepage .navbar a { padding: 12px; }
+    .home-hero { grid-template-columns: 1fr; padding: 32px 0 48px; gap: 32px; }
+    .homepage #home-name { font-size: clamp(32px, 6.8vw, 44px); }
+    .homepage .home-portrait { margin-top: 0; max-width: 280px; }
+    .home-interest-grid { grid-template-columns: 1fr; gap: 40px; }
+    .home-interests { padding: 32px 0 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-greeting span { animation: none; opacity: 0; }
+    .home-greeting span:last-child { animation: none; opacity: 1; }
+}
+
+/* CV document page */
+.cv-page { max-width: 1120px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.cv-page .navbar { padding-top: 8px; }
+.cv-main { flex: 1; padding: 64px 0; }
+.cv-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; margin-bottom: 40px; }
+.cv-header h1 { margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.12; font-weight: 600; letter-spacing: -.025em; }
+.cv-header p { margin: 16px 0 0; color: #bdbdbd; font-size: 18px; line-height: 1.6; }
+.cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.cv-actions a { display: inline-flex; align-items: center; min-height: 44px; color: #f3f3f3; text-decoration: underline; text-underline-offset: 5px; }
+.cv-actions .cv-open { padding: 0 20px; border: 1px solid orange; border-radius: 4px; color: orange; text-decoration: none; }
+.cv-actions a:hover { color: orange; }
+.cv-actions .cv-open:is(:hover, :focus-visible) { color: #0e0e0e; }
+.cv-note { max-width: 40ch; color: #bdbdbd; line-height: 1.7; }
+@media (max-width: 700px) {
+    .cv-page .navbar a { padding: 12px; }
+    .cv-main { padding: 32px 0 48px; }
+    .cv-header { flex-direction: column; align-items: flex-start; gap: 28px; margin-bottom: 24px; }
+}
+
+/* Center the standalone CV introduction and document actions. */
+.cv-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+    margin-bottom: 24px;
+}
+.cv-actions { justify-content: center; }
+.cv-note { margin: 0 auto; text-align: center; }
+
+/* A single typing entrance, followed by a quiet orange cursor. */
+.cv-header .page-title { font-size: clamp(30px, 4.4vw, 56px); }
+.page-title span {
+    position: relative;
+    display: inline-block;
+    vertical-align: bottom;
+    white-space: nowrap;
+    padding-right: 8px;
+    clip-path: inset(0 100% 0 0);
+    animation: cv-type 1.4s steps(45, end) .2s forwards;
+}
+.page-title span::after {
+    content: '';
+    position: absolute;
+    top: .12em;
+    bottom: .08em;
+    left: 0;
+    width: 2px;
+    background: orange;
+    animation: cv-cursor-travel 1.4s steps(45, end) .2s forwards,
+               cv-cursor-blink .6s step-end 1.6s 3 forwards;
+}
+@keyframes cv-type { to { clip-path: inset(0 -2px 0 0); } }
+@keyframes cv-cursor-travel { to { left: calc(100% - 2px); } }
+@keyframes cv-cursor-blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    .page-title span { animation: none; clip-path: none; }
+    .page-title span::after { animation: none; display: none; }
+}
+
+/* Shared page titles use the CV typography and cursor animation. */
+.page-heading { padding: 64px 0 40px; text-align: center; }
+.page-heading .page-title {
+    margin: 0;
+    font-size: clamp(30px, 4.4vw, 56px);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -.025em;
+}
+@media (max-width: 700px) {
+    .page-heading { padding: 32px 0 24px; }
+    .page-heading-long .page-title { font-size: clamp(20px, 4.4vw, 30px); }
+}
+
+/* Short titles finish their reveal in exactly one second. */
+.page-heading-quick .page-title span { animation-duration: 1s; }
+.page-heading-quick .page-title span::after {
+    animation-duration: 1s, .6s;
+    animation-delay: .2s, 1.2s;
 }

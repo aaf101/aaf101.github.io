@@ -32,123 +32,80 @@
 
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="homepage">
 <nav class="navbar">
     <ul class="menu">
-        <a href="index.html">Home</a>
+        <li><a aria-current="page" href="index.html">Home</a></li>
         <!--<a href="blog.html">Blog</a>-->
-        <a href="cv.html">CV</a>
+        <li><a href="cv.html">CV</a></li>
         <!-- <a href="math.html">Math</a> -->
-        <a href="research.html">Research</a>
-        <a href='conlang.html'>ConLang</a>
-        <a href='art.html'>Art</a>
+        <li><a href="research.html">Research</a></li>
+        <li><a href='conlang.html'>ConLang</a></li>
+        <li><a href='art.html'>Art</a></li>
     </ul>
 </nav>
 
-<!-- animated welcome line -->
-
-<!-- <div class='typewriter'><h1><a class ="secret-link" href="welcome-easter-egg.html">Welcome</a> To My Website!</h1></div> -->
-
-<!-- introduction and headshot
- <title>Andr&eacute;s Aradillas Fern&aacute;ndez</title> -->
-
-<!-- hello -->
-<section class="rotatingText" style="margin-bottom:100px;">
-    <div class="rotatingText-content">
-<div class="rotatingText-adjective">Hola</div>
-<div class="rotatingText-adjective">ԲԱՐԵՎ</div>
-<div class="rotatingText-adjective">Hej</div>
-<div class="rotatingText-adjective">Hallo</div>
-<div class="rotatingText-adjective">Olá</div>
-<div class="rotatingText-adjective">Salve</div>
-<div class="rotatingText-adjective">Hello</div>
-
+<main>
+<section class="home-hero" aria-labelledby="home-name">
+    <div class="home-intro">
+        <h1 id="home-name">Andrés<br>Aradillas Fernández</h1>
+        <p class="home-role">Economics &amp; Statistics PhD student @ <a class="bio-link" href="https://economics.mit.edu/people/phd-students/andres-aradillas-fernandez">MIT</a></p>
+        <div class="home-greeting" aria-label="Hello">
+            <span aria-hidden="true" lang="es">Hola</span>
+            <span aria-hidden="true" lang="hy">Բարև</span>
+            <span aria-hidden="true" lang="sv">Hej</span>
+            <span aria-hidden="true" lang="de">Hallo</span>
+            <span aria-hidden="true" lang="pt">Olá</span>
+            <span aria-hidden="true" lang="la">Salve</span>
+            <span aria-hidden="true" lang="en">Hello</span>
+        </div>
+        <div class="home-bio">
+            <p>My research interests lie mainly within econometrics, specifically machine learning and statistical decision theory.</p>
+            <p>I graduated Cum Laude in 2025 from <a class="bio-link" href="https://www.cornell.edu/">Cornell University</a> with a Bachelor's in Mathematics. I am also a Phi Beta Kappa member at Cornell.</p>
+            <p>Outside of research, I am an avid jazz piano player. I also enjoy painting and lifting.</p>
+        </div>
+        <nav class="home-actions" aria-label="Academic and contact links">
+            <a class="home-primary-link pointer-fill" href="research.html"><span>Research</span></a>
+            <a href="cv.html">CV</a>
+            <a href="mailto:aradilla@mit.edu">Email</a>
+        </nav>
+        <div class="home-social">
+            <a href="https://www.linkedin.com/in/andres-aradillas-fernandez/">LinkedIn</a>
+            <a href="https://github.com/aaf101">GitHub</a>
+            <a href="https://arxiv.org/search/econ?searchtype=author&amp;query=Fern%C3%A1ndez%2C+A+A">arXiv</a>
+        </div>
     </div>
-  </section>
-
-<div class="home-box"><p style="margin-right: 20px"><a class ="secret-link" href="welcome-easter-egg.html">Welcome!</a> My name is <a href="hello-easter-egg.html" style="color:orange">Andr&eacute;s Aradillas Fern&aacute;ndez</a>, and I am an Economics & Statistics PhD student at <a style="color:orange">MIT</a>. I graduated Cum Laude in 2025 from <a href="cornell.html" style="color:orange">Cornell University</a> with a Bachelor's in Mathematics. I am also a Phi Beta Kappa member at Cornell. My research interests lie mainly within econometrics, specifically machine learning and statistical decision theory.<br>
-
-    Outside of research, I am an avid jazz piano player. I also enjoy painting and lifting.
-</p>
-
-
-
-<img style="max-width:400px" src="/images/headshot.jpg" alt="Headshot"/>
-</div>
-
-<div class="book">
-    <div class="back"></div>
-    <div class="page6"></div>
-    <div class="page5"></div>
-    <div class="page4"></div>
-    <div class="page3"></div>
-    <div class="page2"></div>
-    <div class="page1"></div>
-    <div class="front"></div>
-</div>
-<div class="water">
-    <h2>Research</h2>
-    <h2>Research</h2>
-</div>
-<p style="text-align:center; margin-bottom:30px;">Here is a link to the current research I am up to!</p>
-
-<div style="text-align:center;">
-<a href="research.html"><button class="btn">Research</button></a>
-</div>
-
-<!-- my links -->
-<section id="my-links">
-
-<div class="water">
-    <h2>My Links</h2>
-    <h2>My Links</h2>
-</div>
-<p style="text-align:center; margin-bottom:30px;">Find me at other places on the internet below!</p>
-<div class="mylinks" style="margin-bottom:50px;">
-<a href="https://www.linkedin.com/in/andres-aradillas-fernandez/">
-    <button class="btn" style="margin-bottom: 20px;">LinkedIn</button>
-</a>
-<a href="https://github.com/aaf101">
-    <button class="btn">GitHub</button>
- </a>
-
+    <img class="home-portrait" src="images/headshot.jpg" alt="Andrés Aradillas Fernández">
 </section>
 
-<!-- more about me sign -->
-<div class='typewriter'><h1 style="color:black; -webkit-text-stroke: 1px white;">More About Me</h1></div>
-
-<h2>Love for Learning Languages (Linguaphilia)</h2>
-<p>I have a strong passion for learning new languages. The number of languages I have ever studied to any extent is very long, but a list of notable entries is:</p>
-<ul>
-    <p><em>></em> Spanish (Espa&ntilde;ol, my other native language)</p>
-    <p><em>></em> German (Deutsch)</p>
-    <p><em>></em> Armenian (Հայերեն)</p>
-    <p><em>></em> Swedish (Svenska)</p>
-    <p><em>></em> Portuguese (Portugu&ecirc;s)</p>
-    <p><em>></em> Latin</p>
-    <p><em>></em> Arabic (العربية)</p>
-    <p><em>></em> Ancient Greek (Ελληνικά)</p>
-    <p><em>></em> Old Norse/Icelandic (Norrœnt mál/&Iacute;slenska)</p>
+<section class="home-interests" aria-labelledby="interests-title">
+    <h2 id="interests-title">More about me</h2>
+    <div class="home-interest-grid">
+        <section aria-labelledby="languages-title">
+            <h3 id="languages-title">Languages</h3>
+            <p>I have a strong passion for learning new languages. The number of languages I have ever studied to any extent is very long, but a list of notable entries is:</p>
+<ul class="language-list">
+    <li>Spanish (Espa&ntilde;ol, my other native language)</li>
+    <li>German (Deutsch)</li>
+    <li>Armenian (Հայերեն)</li>
+    <li>Swedish (Svenska)</li>
+    <li>Portuguese (Portugu&ecirc;s)</li>
+    <li>Latin</li>
+    <li>Arabic (العربية)</li>
+    <li>Ancient Greek (Ελληνικά)</li>
+    <li>Old Norse/Icelandic (Norrœnt mál/&Iacute;slenska)</li>
 </ul>
-<!-- <p>In case it was not obvious, my language interest is all over the place. The language I am currently dedicating the most amount of time to is Armenian (specifically, Eastern Armenian). I think it is an incredibly beautiful language that is slept on by a lot of polyglots, and also serves a unique challenge in that its closest relative to any other living language is Proto-Indo-European.</p> -->
+        </section>
+        <section aria-labelledby="jazz-title">
+            <h3 id="jazz-title">Jazz</h3>
+<p>I am a piano player, having previously been heavily involved in Cornell's jazz community. I have played piano for over 15 years of my life. For two years, I helped organize weekly jam sessions at Cornell University, and was also involved in multiple on-campus music groups, both official and unofficial. The link below contains recordings from the most recent performance of mine at Cornell.</p>
+<div><a href="https://cornell.app.box.com/s/e82w1j5600n13pbwkt6tbmdjqu1wbmtj/folder/264607098270" class="home-text-link">Latest Performance</a></div>
 
 
-<center>
-<div class="music-effect" style="margin-top:40px">
-<div class="now playing">
-    <span class="bar n1">A</span>
-    <span class="bar n2">B</span>
-    <span class="bar n3">c</span>
-    <span class="bar n4">D</span>
-    <span class="bar n5">E</span>
-    <span class="bar n6">F</span>
-    <span class="bar n7">G</span>
-    <span class="bar n8">H</span>
-  </div>
-<h2>Jazz</h2></div>
-</center>
-<p>As I mentioned, I am a piano player, having previously been heavily involved in Cornell's jazz community. I have played piano for over 15 years of my life. For two years, I helped organize weekly jam sessions at Cornell University, and was also involved in multiple on-campus music groups, both official and unofficial. The link below contains recordings from the most recent performance of mine at Cornell.</p>
-<div style="text-align:center;"><a href="https://cornell.app.box.com/s/e82w1j5600n13pbwkt6tbmdjqu1wbmtj/folder/264607098270"><button class="btn">Latest Performance</button></a></div>
+        </section>
+    </div>
+</section>
+</main>
 
 <!-- Default Statcounter code for My personal website http://aaf101.github.io
 -->
@@ -165,36 +122,13 @@
     referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
     <!-- End of Statcounter Code -->
 
-</body>
-<footer>
-
-<!-- contact me -->
-<div class="contact">
-	<div class="contact-me">
-		<h1>CONTACT ME</h1>
-	</div>
-	<div class="ghost">
-		<div></div>
-		<div></div>
-		<div></div>
-		<div></div>
-		<div></div>
-	</div>
-</div>
-<div style="margin-top:80px"></div>
-<p style="text-align: center">email : <a style="color:white;">aradilla AT mit DOT edu</a></p>
-<p style="text-align: center">phone : +1 (814) 826-5231</p>
-<p style="text-align:center;">&copy; Copyright Andr&eacute;s Aradillas Fern&aacute;ndez 2026</p>
-<hr style="height:5px;visibility: hidden;"/>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Andrés Aradillas Fernández",
-  "url": "https://aaf101.github.io/"
-}
-</script>
-
+<footer class="home-footer">
+    <div class="home-footer-contact">
+        <a href="mailto:aradilla@mit.edu">aradilla@mit.edu</a>
+        <a href="tel:+18148265231">+1 (814) 826-5231</a>
+    </div>
+    <p>&copy; Andrés Aradillas Fernández 2026</p>
 </footer>
+<script src="pointer-fill.js" defer></script>
+</body>
 </html>

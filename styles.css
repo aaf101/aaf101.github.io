@@ -1564,3 +1564,46 @@ from, to { border-color: transparent }
     .art-dialog-panel { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
     .art-dialog-details { padding: 20px; }
 }
+
+/* Live dictionary search. */
+.language-page .dictionary-container { margin: 72px auto; padding: 40px 0; border-top: 1px solid #343434; border-radius: 0; box-shadow: none; }
+.dictionary-container h1 { margin: 0 0 16px; font-size: clamp(26px, 3vw, 36px); }
+.dictionary-intro { color: #bdbdbd; line-height: 1.7; margin-bottom: 28px; }
+.dictionary-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .7fr) auto; align-items: end; gap: 16px; }
+.dictionary-field { min-width: 0; }
+.dictionary-field label { display: block; margin-bottom: 8px; font-size: 14px; color: #bdbdbd; }
+.dictionary-field input, .dictionary-field select, #dictionary-clear { width: 100%; min-height: 48px; padding: 12px; box-sizing: border-box; border: 1px solid #555; border-radius: 4px; background: #181818; color: #f3f3f3; font: inherit; color-scheme: dark; }
+.dictionary-field input::placeholder { color: #aaa; }
+#dictionary-clear { width: auto; color: orange; cursor: pointer; }
+#dictionary-clear:disabled { color: #888; cursor: default; }
+#dictionary-status { margin: 24px 0 12px; color: #bdbdbd; font-size: 14px; }
+.dictionary-container .word-list { margin: 0; border-top: 1px solid #343434; }
+.dictionary-container .word-item { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid #343434; line-height: 1.6; }
+.word-definition { color: #c7c7c7; }
+.word-title mark { color: orange; background: transparent; }
+#dictionary-empty { padding: 24px 0; color: #bdbdbd; line-height: 1.7; }
+@media (max-width: 600px) {
+    .dictionary-controls { grid-template-columns: minmax(0, 1fr) auto; }
+    .dictionary-field:first-child { grid-column: 1 / -1; }
+    .dictionary-container .word-item { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* Search suggestions appear only after two characters. */
+.dictionary-field:first-child { position: relative; }
+.dictionary-dropdown { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 10; max-height: 340px; overflow-y: auto; background: #292929; border: 1px solid #555; border-radius: 4px; box-shadow: 0 12px 28px #0006; }
+.dictionary-dropdown[hidden] { display: none; }
+.dictionary-dropdown .word-list { border-top: 0; }
+.dictionary-container .dictionary-dropdown .word-item { grid-template-columns: 1fr; gap: 4px; padding: 14px 16px; border-color: #444; }
+.dictionary-dropdown .word-item:hover { background: #353535; }
+.dictionary-dropdown #dictionary-empty { margin: 0; padding: 16px; }
+
+.dictionary-container .dictionary-dropdown .word-item { padding: 0; }
+.dictionary-suggestion { display: grid; gap: 4px; width: 100%; min-height: 48px; padding: 14px 16px; border: 0; background: transparent; color: #f3f3f3; text-align: left; font: inherit; line-height: 1.6; cursor: pointer; }
+.dictionary-suggestion:hover, .dictionary-suggestion:focus-visible { background: #353535; }
+.dictionary-suggestion:focus-visible { outline-offset: -3px; }
+#dictionary-entry { padding: 24px 0; border-top: 1px solid #444; }
+#dictionary-entry h2 { text-align: left; margin: 0 0 12px; color: orange; font-size: 24px; }
+#dictionary-entry p { margin: 0; color: #c7c7c7; line-height: 1.7; }
+
+/* The selected entry heading is a reading target, not a control. */
+#dictionary-entry-word:focus { outline: none; }

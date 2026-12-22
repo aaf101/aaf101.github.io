@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="styles.css?v=d9e3446b9907">
+    <link rel="stylesheet" href="styles.css?v=932317111f92">
 <title>Conlang</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +24,146 @@
 <header class="page-heading page-heading-long"><h1 class="page-title"><span>Ithaneian (Coming Soon)</span></h1></header>
 
 <p>I am currently in the process of constructed my own constructed language, called <i>Ithaneian</i>, coming from the root <i>ithan-</i> in its language which refers to light. In this language, light often has incredibly descriptive meanings and distinctions. This is a work in progress.</p>
+
+<!-- DICTIONARY SECTION -->
+
+<section class="dictionary-container" aria-labelledby="dictionary-title">
+    <h1 id="dictionary-title">English–Ithaneian Dictionary</h1>
+    <p class="dictionary-intro">Type at least two letters to see matching words in alphabetical order.</p>
+    <div class="dictionary-controls">
+        <div class="dictionary-field">
+            <label for="search-input">Search words</label>
+            <input type="search" id="search-input" placeholder="Try hello or to be…" autocomplete="off" aria-controls="word-list" aria-describedby="dictionary-status">
+            <div class="dictionary-dropdown" id="dictionary-dropdown" hidden>
+                <ul class="word-list" id="word-list"></ul>
+                <p id="dictionary-empty" hidden>No matching words. Try different letters.</p>
+            </div>
+        </div>
+        <div class="dictionary-field">
+            <label for="language-select">Translate from</label>
+            <select id="language-select">
+                <option value="en">English → Ithaneian</option>
+                <option value="ith">Ithaneian → English</option>
+            </select>
+        </div>
+        <button type="button" id="dictionary-clear">Clear</button>
+    </div>
+    <p id="dictionary-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <article id="dictionary-entry" hidden aria-labelledby="dictionary-entry-word">
+        <h2 id="dictionary-entry-word" tabindex="-1"></h2>
+        <p id="dictionary-entry-definition"></p>
+    </article>
+</section>
+
+<script>
+const wordDictionary = {
+    en: {
+        "hello": "Ithanur theon man.",
+        world: "The earth and all its inhabitants.",
+        "to be": "Eteman.",
+        "be": "Eteman.",
+        "to have": "Kiman.",
+        "have": "Kiman.",
+        "has": "Kiman.",
+        "to shine": "Ithaman"
+    },
+    ith: {
+        "ithanur theon man": "Hello - A greeting, literally meaning light be with you.",
+        "eteman": "To be.",
+        "kiman": "To have.",
+        "ithaman": "To shine.",
+        world: "Mundo - La tierra y todos sus habitantes."
+    }
+};
+
+const dictionaryInput = document.getElementById('search-input');
+const dictionaryLanguage = document.getElementById('language-select');
+const dictionaryClear = document.getElementById('dictionary-clear');
+function selectDictionaryWord(word, definition) {
+    dictionaryInput.value = word;
+    document.getElementById('dictionary-dropdown').hidden = true;
+    document.getElementById('dictionary-entry').hidden = false;
+    const heading = document.getElementById('dictionary-entry-word');
+    heading.textContent = word;
+    document.getElementById('dictionary-entry-definition').textContent = definition;
+    document.getElementById('dictionary-status').textContent = 'Showing selected entry.';
+    dictionaryClear.disabled = false;
+    heading.focus({ preventScroll: true });
+}
+function searchWord() {
+    document.getElementById('dictionary-entry').hidden = true;
+    const query = dictionaryInput.value.trim().toLocaleLowerCase();
+    const language = dictionaryLanguage.value;
+    const dropdown = document.getElementById('dictionary-dropdown');
+    dictionaryClear.disabled = !dictionaryInput.value;
+    if (query.length < 2) {
+        dropdown.hidden = true;
+        document.getElementById('word-list').replaceChildren();
+        document.getElementById('dictionary-status').textContent = query ? 'Type one more letter to search.' : 'Type at least two letters to search.';
+        return;
+    }
+    dropdown.hidden = false;
+    const entries = Object.entries(wordDictionary[language])
+        .filter(([word]) => word.toLocaleLowerCase().includes(query))
+        .sort(([a], [b]) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    const list = document.getElementById('word-list');
+    list.replaceChildren();
+    for (const [word, definition] of entries) {
+        const item = document.createElement('li');
+        item.className = 'word-item';
+        const title = document.createElement('span');
+        title.className = 'word-title';
+        const start = word.toLocaleLowerCase().indexOf(query);
+        if (query) {
+            title.append(word.slice(0, start));
+            const match = document.createElement('mark');
+            match.textContent = word.slice(start, start + query.length);
+            title.append(match, word.slice(start + query.length));
+        } else title.textContent = word;
+        const translation = document.createElement('span');
+        translation.className = 'word-definition';
+        translation.textContent = definition;
+        const suggestion = document.createElement('button');
+        suggestion.type = 'button';
+        suggestion.className = 'dictionary-suggestion';
+        suggestion.append(title, translation);
+        suggestion.addEventListener('click', () => selectDictionaryWord(word, definition));
+        item.append(suggestion);
+        list.append(item);
+    }
+    document.getElementById('dictionary-status').textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}${query ? ' found' : ' · A–Z'}`;
+    document.getElementById('dictionary-empty').hidden = entries.length > 0;
+    dictionaryClear.disabled = !dictionaryInput.value;
+}
+dictionaryInput.addEventListener('input', searchWord);
+dictionaryInput.addEventListener('focus', searchWord);
+dictionaryInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) {
+        const dropdown = document.getElementById('dictionary-dropdown');
+        const suggestions = dropdown.querySelectorAll('.dictionary-suggestion');
+        if (!dropdown.hidden && suggestions.length === 1) {
+            event.preventDefault();
+            suggestions[0].click();
+        }
+    }
+    if (event.key === 'Escape') document.getElementById('dictionary-dropdown').hidden = true;
+});
+document.addEventListener('click', event => {
+    if (!event.target.closest('.dictionary-controls')) document.getElementById('dictionary-dropdown').hidden = true;
+});
+dictionaryLanguage.addEventListener('change', () => {
+    dictionaryInput.placeholder = dictionaryLanguage.value === 'en' ? 'Try hello or to be…' : 'Try eteman or kiman…';
+    searchWord();
+});
+dictionaryClear.addEventListener('click', () => {
+    dictionaryInput.value = '';
+    searchWord();
+    dictionaryInput.focus();
+});
+searchWord();
+
+</script>
+<!-- END OF DICTIONARY SECTION -->
 
 <h1>Consonant Phonetics</h1>
 <div class="table-scroll" role="region" aria-label="Consonant phonetics table" tabindex="0">
@@ -179,80 +319,7 @@ There is no stand-alone passive voice. Instead, a verb can be turned passive by 
 
 
 
-<!-- DICTIONARY SECTION -->
 
-<div class="dictionary-container">
-    <h1>English-Ithaneian Dictionary</h1>
-    <div class="search-bar">
-        <input type="text" id="search-input" placeholder="Enter a word..." />
-        <select id="language-select">
-            <option value="en">English-Ithaneian</option>
-            <option value="ith">Ithaneian-English</option>
-        </select>
-        <button onclick="searchWord()">Search</button>
-    </div>
-    <ul class="word-list" id="word-list">
-        <!-- Words and definitions will be dynamically added here -->
-    </ul>
-</div>
-
-<script>
-const wordDictionary = {
-    en: {
-        "hello": "Ithanur theon man.",
-        world: "The earth and all its inhabitants.",
-        "to be": "Eteman.",
-        "be": "Eteman.",
-        "to have": "Kiman.",
-        "have": "Kiman.",
-        "has": "Kiman.",
-        "to shine": "Ithaman"
-    },
-    ith: {
-        "ithanur theon man": "Hello - A greeting, literally meaning light be with you.",
-        "eteman": "To be.",
-        "kiman": "To have.",
-        "ithaman": "To shine.",
-        world: "Mundo - La tierra y todos sus habitantes."
-    }
-};
-
-function searchWord() {
-    const word = document.getElementById('search-input').value.trim().toLowerCase();
-    const language = document.getElementById('language-select').value;
-
-    if (!word) {
-        alert('Please enter a word to search!');
-        return;
-    }
-
-    const wordList = document.getElementById('word-list');
-
-    // Clear existing list (optional)
-    wordList.innerHTML = '';
-
-    // Look up the word in the dictionary
-    if (wordDictionary[language] && wordDictionary[language][word]) {
-        const listItem = document.createElement('li');
-        listItem.className = 'word-item';
-        listItem.innerHTML = `
-            <span class="word-title">${word} (${language})</span><br>
-            <span>${wordDictionary[language][word]}</span>
-        `;
-        wordList.appendChild(listItem);
-    } else {
-        const listItem = document.createElement('li');
-        listItem.className = 'word-item';
-        listItem.innerHTML = `
-            <span class="word-title">${word} (${language})</span><br>
-            <span>No translational equivalent found.</span>
-        `;
-        wordList.appendChild(listItem);
-    }
-}
-
-</script>
-<!-- END OF DICTIONARY SECTION -->
 
 
 <!-- Default Statcounter code for My personal website http://aaf101.github.io

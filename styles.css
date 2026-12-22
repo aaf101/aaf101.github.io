@@ -1641,7 +1641,7 @@ from, to { border-color: transparent }
 .other-group-title { margin: 36px 0 0; padding-bottom: 16px; border-bottom: 1px solid #343434; color: #bdbdbd; font-size: 18px; font-weight: 500; }
 .other-work-entry { padding: 28px 0; border-bottom: 1px solid #343434; }
 .other-work-entry h4 { margin: 0 0 12px; font-size: 22px; line-height: 1.4; font-weight: 600; }
-.other-work-entry p { max-width: 75ch; margin: 0 0 16px; color: #c7c7c7; line-height: 1.75; }
+.other-work-entry p { max-width: none; margin: 0 0 16px; color: #c7c7c7; line-height: 1.75; }
 .other-work-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: orange; text-underline-offset: 5px; }
 .other-work-link:hover { text-decoration: underline; }
 .other-work-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: center; }

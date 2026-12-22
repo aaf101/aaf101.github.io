@@ -1607,3 +1607,46 @@ from, to { border-color: transparent }
 
 /* The selected entry heading is a reading target, not a control. */
 #dictionary-entry-word:focus { outline: none; }
+
+/* Research: quiet publication rows and consistent secondary work. */
+.research-jump-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 0 auto 24px; max-width: 920px; }
+.research-jump-links a { display: inline-flex; align-items: center; min-height: 44px; color: #bdbdbd; text-decoration: underline; text-underline-offset: 5px; }
+.research-jump-links a:hover { color: orange; }
+.research-page .paper-card { background: transparent; border: 0; border-bottom: 1px solid #343434; border-radius: 0; padding: 28px 0 32px; margin: 0; }
+.research-page .section-header { margin-top: 40px; margin-bottom: 0; }
+.research-page .paper-meta { line-height: 1.65; margin: 12px 0 16px; }
+.paper-details { margin: 0 0 20px; }
+.paper-details summary { width: fit-content; padding: 8px 0; color: orange; cursor: pointer; }
+.paper-details summary:focus-visible { outline: 2px solid orange; outline-offset: 4px; }
+.research-page .paper-abstract { max-width: 75ch; line-height: 1.75; color: #c7c7c7; margin: 12px 0 0; }
+.research-other { max-width: 920px; margin: 32px auto 72px; }
+.research-other > h2 { margin: 40px 0 12px; font-size: 22px; line-height: 1.4; }
+.research-other > p { max-width: 75ch; color: #c7c7c7; line-height: 1.75; margin: 0 0 20px; }
+.research-other .research-figure { margin: 24px 0; width: min(100%, 680px); }
+.research-figure img { display: block; width: 100%; height: auto; }
+.research-page [id] { scroll-margin-top: 24px; }
+@media (max-width: 700px) {
+    .research-page .paper-top { flex-wrap: wrap; }
+    .research-page .badge { white-space: normal; }
+    .research-jump-links { gap: 4px 20px; }
+}
+
+/* Publication status and venue sit below the title, above authors. */
+.research-page .paper-status { margin: 12px 0 8px; font-size: 15px; line-height: 1.65; color: #bdbdbd; }
+.paper-status-label { color: orange; font-weight: 500; }
+.status-separator { padding: 0 6px; color: #888; }
+.research-page .paper-status + .paper-meta { margin-top: 0; }
+
+/* Other work follows a consistent editorial list. */
+.other-group-title { margin: 36px 0 0; padding-bottom: 16px; border-bottom: 1px solid #343434; color: #bdbdbd; font-size: 18px; font-weight: 500; }
+.other-work-entry { padding: 28px 0; border-bottom: 1px solid #343434; }
+.other-work-entry h4 { margin: 0 0 12px; font-size: 22px; line-height: 1.4; font-weight: 600; }
+.other-work-entry p { max-width: 75ch; margin: 0 0 16px; color: #c7c7c7; line-height: 1.75; }
+.other-work-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: orange; text-underline-offset: 5px; }
+.other-work-link:hover { text-decoration: underline; }
+.other-work-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: center; }
+.research-other .other-work-illustrated .research-figure { margin: 0; width: 100%; }
+@media (max-width: 700px) {
+    .other-work-illustrated { grid-template-columns: 1fr; gap: 20px; }
+    .research-other .other-work-illustrated .research-figure { max-width: 480px; }
+}

@@ -1318,8 +1318,8 @@ from, to { border-color: transparent }
 .homepage ::selection { background: orange; color: #0e0e0e; }
 .home-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: clamp(32px, 5vw, 72px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    gap: clamp(32px, 4vw, 48px);
     padding: 64px 0 72px;
 }
 .home-greeting { display: grid; color: orange; font-size: 18px; line-height: 28px; margin-bottom: 16px; }
@@ -1342,7 +1342,7 @@ from, to { border-color: transparent }
 .home-role { margin: 20px 0 28px; font-size: 18px; line-height: 1.6; }
 .home-bio { max-width: 65ch; }
 .home-bio p, .home-interest-grid p { color: #c7c7c7; line-height: 1.75; margin: 0 0 16px; }
-.homepage .home-portrait { width: 100%; max-width: 300px; height: auto; margin-top: 44px; border-radius: 4px; }
+.homepage .home-portrait { width: 100%; height: auto; align-self: center; margin-top: 0; border-radius: 4px; }
 .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
 .home-actions a, .home-social a, .home-footer a, .home-text-link { color: #f3f3f3; text-decoration: underline; text-underline-offset: 5px; }
 .home-actions a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -1384,7 +1384,7 @@ from, to { border-color: transparent }
 .home-footer a { display: inline-flex; align-items: center; min-height: 44px; color: #bdbdbd; }
 .home-footer p { margin: 0; line-height: 44px; }
 @media (max-width: 900px) {
-    .home-hero { grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; }
+    .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 38%); gap: 32px; }
     .homepage #home-name { font-size: 40px; }
     .home-interest-grid { gap: 32px; }
 }
@@ -1392,7 +1392,7 @@ from, to { border-color: transparent }
     .homepage .navbar a { padding: 12px; }
     .home-hero { grid-template-columns: 1fr; padding: 32px 0 48px; gap: 32px; }
     .homepage #home-name { font-size: clamp(32px, 6.8vw, 44px); }
-    .homepage .home-portrait { margin-top: 0; max-width: 280px; }
+    .homepage .home-portrait { max-width: 420px; justify-self: center; }
     .home-interest-grid { grid-template-columns: 1fr; gap: 40px; }
     .home-interests { padding: 32px 0 48px; }
 }
@@ -1650,3 +1650,54 @@ from, to { border-color: transparent }
     .other-work-illustrated { grid-template-columns: 1fr; gap: 20px; }
     .research-other .other-work-illustrated .research-figure { max-width: 480px; }
 }
+/* Secondary pages share the main site's title, reading, and footer layout. */
+.secondary-page { max-width: 1120px; min-height: 100svh; display: flex; flex-direction: column; }
+.secondary-main { flex: 1; padding-bottom: 72px; }
+.secondary-page .page-title span,
+.research-note-page .page-title span { white-space: normal; }
+.quotes-list { max-width: 75ch; margin: 0 auto; padding-left: 24px; color: #c7c7c7; line-height: 1.75; }
+.quotes-list li { padding: 24px 0 24px 8px; border-bottom: 1px solid #343434; }
+.quotes-list li::marker { color: orange; }
+.secondary-image { width: min(100%, 680px); margin: 0 auto; }
+.secondary-image img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.image-page .art-intro { max-width: 65ch; margin-left: auto; margin-right: auto; }
+
+/* Interactive research keeps its charts and controls within the shared theme. */
+.research-note-page .eos-page { padding-top: 0; padding-bottom: 72px; }
+.research-note-page .eos-hero { min-height: 0; align-items: center; border-color: #343434; margin-bottom: 40px; }
+.research-note-page .eos-hero h1 { font-family: inherit; max-width: 920px; }
+.research-note-page .eos-lead { max-width: 65ch; margin: 20px 0 28px; font-size: 18px; line-height: 1.75; color: #c7c7c7; opacity: 1; }
+.research-note-page .eos-hero-actions { justify-content: center; }
+.research-note-page .eos-kicker { margin-bottom: 16px; font-size: 14px; font-weight: 500; text-transform: none; }
+.research-note-page .eos-panel-label { font-size: 14px; font-weight: 500; text-transform: none; }
+.research-note-page .eos-step h2,
+.research-note-page .eos-panel-head h2,
+.research-note-page .eos-takeaways h2,
+.research-note-page .eos-sources h2 { font-family: inherit; font-size: 22px; font-weight: 600; line-height: 1.4; color: #f3f3f3; }
+.research-note-page .eos-step p,
+.research-note-page .eos-takeaway-grid p,
+.research-note-page .eos-sources p { color: #c7c7c7; line-height: 1.75; }
+.research-note-page .eos-credit,
+.research-note-page .eos-note { color: #bdbdbd; font-size: 15px; line-height: 1.65; }
+.research-note-page .eos-step,
+.research-note-page .eos-takeaways,
+.research-note-page .eos-sources { background: transparent; border: 0; border-bottom: 1px solid #343434; border-radius: 0; padding: 28px 0; }
+.research-note-page .eos-story { gap: 0; }
+.research-note-page .eos-chart-panel,
+.research-note-page .eos-lab,
+.research-note-page .eos-sweep-panel { background: transparent; border-color: #343434; border-radius: 4px; }
+.research-note-page .eos-chart,
+.research-note-page .eos-mini-canvas,
+.research-note-page .eos-stat { border-color: #343434; border-radius: 4px; }
+.research-note-page .eos-control select { font: inherit; color-scheme: dark; background: #181818; border-color: #555; border-radius: 4px; }
+.research-note-page .eos-pill { font-family: inherit; border-radius: 4px; }
+@media (max-width: 700px) {
+    .secondary-main { padding-bottom: 48px; }
+    .research-note-page .eos-page { padding-bottom: 48px; }
+    .research-note-page .eos-lead { font-size: 16px; }
+}
+
+/* Coauthor links retain the research metadata styling until highlighted. */
+.research-page .coauthor-link { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+.research-page .coauthor-link:hover,
+.research-page .coauthor-link:focus-visible { color: orange; text-decoration: underline; }

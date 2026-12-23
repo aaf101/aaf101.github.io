@@ -1712,7 +1712,8 @@ from, to { border-color: transparent }
     z-index: 20;
 }
 .constellation-group + .constellation-group { margin-top: 18px; }
-.constellation-label { display: block; color: #aaa; font-size: 11px; line-height: 1.4; margin-bottom: 6px; }
+/* Opaque labels mask the moving glow as it passes between sections. */
+.constellation-label { position: relative; z-index: 1; display: block; background: #0e0e0e; color: #aaa; font-size: 11px; line-height: 1.4; margin-bottom: 6px; }
 .constellation-label:hover, .constellation-label:focus-visible { color: orange; }
 .constellation-group ol { position: relative; list-style: none; padding: 0; margin: 0; }
 .constellation-group ol::before { content: ''; position: absolute; top: 12px; bottom: 12px; left: 11px; width: 1px; background: #3d3324; }

@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "hello",
+      "english": "hello",
+      "ithaneian": "ithanur theon man",
+      "englishAliases": [],
+      "partOfSpeech": "phrase",
+      "notes": "",
+      "englishDefinition": "Ithanur theon man.",
+      "ithaneianDefinition": "Hello - A greeting, literally meaning light be with you."
+    },
+    {
+      "id": "be",
+      "english": "to be",
+      "ithaneian": "eteman",
+      "englishAliases": [
+        "be"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "",
+      "englishDefinition": "Eteman.",
+      "ithaneianDefinition": "To be."
+    },
+    {
+      "id": "have",
+      "english": "to have",
+      "ithaneian": "kiman",
+      "englishAliases": [
+        "have",
+        "has"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "",
+      "englishDefinition": "Kiman.",
+      "ithaneianDefinition": "To have."
+    },
+    {
+      "id": "shine",
+      "english": "to shine",
+      "ithaneian": "ithaman",
+      "englishAliases": [],
+      "partOfSpeech": "verb",
+      "notes": "",
+      "englishDefinition": "Ithaman",
+      "ithaneianDefinition": "To shine."
+    },
+    {
+      "id": "1c96ecbb-0ecf-4fed-9580-2828f5ba8c1a",
+      "english": "dog",
+      "ithaneian": "melok",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "23c9023c-bd02-4c08-bcc4-6d7f69dd64a0",
+      "english": "cat",
+      "ithaneian": "ruthek",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "c0deb8a6-f569-46c1-bf72-b10221944af1",
+      "english": "food",
+      "ithaneian": "loth",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "19452f11-06e6-4339-8900-cd0a01c84614",
+      "english": "sheep",
+      "ithaneian": "larthek",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "8c6dd5b6-87a0-46b9-8f55-fe443c3a7fa8",
+      "english": "cow",
+      "ithaneian": "mian",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "bc1d9960-2fd6-41b5-90dc-f9cdc2c6bb4c",
+      "english": "time",
+      "ithaneian": "poth",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "4ec1e50e-0d44-4752-8083-bd596c94ca35",
+      "english": "year",
+      "ithaneian": "tar",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "75402aea-14ff-4f71-b357-7cf84b5f8d75",
+      "english": "person",
+      "ithaneian": "skoth",
+      "partOfSpeech": "noun",
+      "englishAliases": [
+        "people",
+        "persons"
+      ],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "71bbbe16-47ff-43d4-a1c5-fe26a1215277",
+      "english": "way",
+      "ithaneian": "kenian",
+      "partOfSpeech": "noun",
+      "englishAliases": [
+        "path",
+        "method"
+      ],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "3c280402-e841-485c-b1e1-2c6d03be8151",
+      "english": "man",
+      "ithaneian": "rethok",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "425aed7c-3d08-49f2-95e2-9d79d295d205",
+      "english": "woman",
+      "ithaneian": "verethok",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "0e750c30-13a0-49a4-b894-3bc8a71dcac3",
+      "english": "thing",
+      "ithaneian": "thok",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "3f766378-7a4e-4cea-85ae-ad8195d9a781",
+      "english": "life",
+      "ithaneian": "ithanok",
+      "partOfSpeech": "noun",
+      "englishAliases": [
+        "living"
+      ],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "f7750158-e99d-4d46-acc5-6dfae4e4cfad",
+      "english": "child",
+      "ithaneian": "minrethok",
+      "partOfSpeech": "noun",
+      "englishAliases": [
+        "children",
+        "kid"
+      ],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "1bca2aee-dbb6-48b5-b106-04cedf1a1823",
+      "english": "small",
+      "ithaneian": "minar",
+      "partOfSpeech": "adjective",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "9a8b4523-605d-4e1c-b40a-bb65a74a044b",
+      "english": "big",
+      "ithaneian": "modar",
+      "partOfSpeech": "adjective",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "4efe529a-2f2f-45cf-8496-ef039ea36f92",
+      "english": "light",
+      "ithaneian": "ithanur",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "94c772fc-4e8b-4f2b-8156-ff74d3c3d551",
+      "english": "world",
+      "ithaneian": "denok",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    },
+    {
+      "id": "8697d2e3-ce47-441e-a14b-0cc80961f2e4",
+      "english": "hand",
+      "ithaneian": "boked",
+      "partOfSpeech": "noun",
+      "englishAliases": [],
+      "notes": "",
+      "englishDefinition": "",
+      "ithaneianDefinition": ""
+    }
+  ]
+}

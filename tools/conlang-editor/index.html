@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ithaneian · Wordbook</title>
+<link rel="stylesheet" href="/editor.css">
+<script src="/editor.js" defer></script>
+</head>
+<body>
+<header class="masthead"><div class="brand"><span class="sun" aria-hidden="true">✳</span> Ithaneian <span class="muted">/ Wordbook</span></div><span class="local-badge">LOCAL EDITOR</span></header>
+<main>
+<div class="intro"><div><p class="eyebrow">A language, one word at a time.</p><h1>Give it a word.</h1><p class="muted">Build your vocabulary. Keep every meaning close.</p></div><div class="totals"><strong id="total">—</strong><span>dictionary entries</span></div></div>
+<div id="notice" class="notice" role="status" aria-live="polite">Loading your wordbook…</div>
+<div class="workspace">
+<section class="composer" aria-labelledby="form-title">
+<div class="section-top"><h2 id="form-title">New word</h2><button type="button" id="new-word" class="quiet">+ New</button></div>
+<form id="word-form">
+<fieldset id="fields" disabled>
+<label for="english">English</label><input id="english" name="english" required placeholder="e.g. light" autocomplete="off" maxlength="1000">
+<label for="ithaneian">Ithaneian</label><input id="ithaneian" name="ithaneian" required placeholder="Your word or phrase" autocomplete="off" maxlength="1000">
+<div class="field-row"><div><label for="partOfSpeech">Part of speech <span>optional</span></label><input id="partOfSpeech" name="partOfSpeech" list="parts" placeholder="Choose or type"><datalist id="parts"><option value="noun"><option value="verb"><option value="adjective"><option value="adverb"><option value="pronoun"><option value="preposition"><option value="phrase"><option value="interjection"></datalist></div></div>
+<label for="englishAliases">English search aliases <span>optional</span></label><input id="englishAliases" name="englishAliases" placeholder="e.g. shine, shining" autocomplete="off"><p class="hint">Separate aliases with commas. They’ll also work in the website search.</p>
+<label for="notes">Meaning & notes <span>optional</span></label><textarea id="notes" name="notes" rows="3" placeholder="Usage, literal meaning, pronunciation, or an example…"></textarea>
+<details id="display-options"><summary>Custom dictionary definitions</summary><p class="hint">Usually leave these blank: the website uses the translation and notes. Imported entries retain their original definitions here.</p><label for="englishDefinition">Shown for English searches</label><textarea id="englishDefinition" name="englishDefinition" rows="2"></textarea><label for="ithaneianDefinition">Shown for Ithaneian searches</label><textarea id="ithaneianDefinition" name="ithaneianDefinition" rows="2"></textarea></details>
+<div id="duplicate" class="duplicate" hidden></div>
+<div class="form-actions"><button type="submit" id="save" class="primary">Add word</button><button type="button" id="cancel" class="quiet" hidden>Cancel</button><button type="button" id="delete" class="danger" hidden>Delete</button></div>
+</fieldset>
+</form>
+<p class="save-note">Saved directly to your website’s dictionary file. Publish your changes to update the live site.</p>
+</section>
+<section class="library" aria-labelledby="library-title">
+<div class="section-top"><h2 id="library-title">Your vocabulary</h2><button type="button" id="reload" class="quiet">Reload library</button></div>
+<label class="sr-only" for="filter">Search your vocabulary</label><input type="search" id="filter" placeholder="Find a word, meaning, or alias…" autocomplete="off">
+<div class="library-controls"><label for="sort">Sort <select id="sort"><option value="english">English A–Z</option><option value="ithaneian">Ithaneian A–Z</option><option value="recent">Newest first</option></select></label><label class="review-filter"><input id="review-only" type="checkbox"> Needs review <span id="review-count">0</span></label></div>
+<p id="results-status" class="hint" aria-live="polite"></p>
+<div id="word-list" class="word-list"></div>
+<p id="empty" class="empty" hidden>No matching words. Try another spelling, or add something new.</p>
+</section>
+</div>
+</main>
+<footer>Ithaneian Wordbook <span>English ↔ Ithaneian</span></footer>
+</body>
+</html>
